@@ -25,7 +25,6 @@ public abstract class GameRendererMixin {
     @Final
     private @Nullable GameRenderState gameRenderState;
 
-    @SuppressWarnings("unused")
     @ModifyArg(
             method = "renderLevel()V",
             at = @At(

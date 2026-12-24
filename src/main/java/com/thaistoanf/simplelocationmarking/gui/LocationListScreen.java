@@ -15,7 +15,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -205,7 +204,7 @@ public final class LocationListScreen extends Screen {
     }
 
     private void clampScroll() {
-        scrollOffset = Mth.clamp(scrollOffset, 0.0, maxScroll());
+        scrollOffset = Math.clamp(scrollOffset, 0.0, maxScroll());
     }
 
     // ------------------------------------------------------------------------------------------
@@ -213,13 +212,15 @@ public final class LocationListScreen extends Screen {
     // ------------------------------------------------------------------------------------------
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
         // Subtle dark translucent full-screen overlay over the live game world (no blur or dirt background)
         GlassUi.drawScreenBackdrop(graphics, this.width, this.height);
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int centerX = this.width / 2;
 
         // 1. Centered Translucent Glass Main Panel + Top Header Bar
@@ -247,7 +248,7 @@ public final class LocationListScreen extends Screen {
         }
 
         // 4. Action Buttons
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     private void renderHeaderPills(@NonNull GuiGraphicsExtractor graphics, int centerX, int pillTop) {
@@ -490,7 +491,7 @@ public final class LocationListScreen extends Screen {
 
                 selected = clicked;
                 updateButtonStates();
-                this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+                this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 if (isDoubleClick) {
                     openEditScreen();
                 }
@@ -530,7 +531,7 @@ public final class LocationListScreen extends Screen {
         int thumbHeight = Math.max(18, (int) ((double) viewHeight() / contentHeight() * trackHeight));
         int usable = Math.max(1, trackHeight - thumbHeight);
         double ratio = (mouseY - trackTop - thumbHeight * 0.5) / usable;
-        scrollOffset = Mth.clamp(ratio * max, 0.0, max);
+        scrollOffset = Math.clamp(ratio * max, 0.0, max);
     }
 
     @Override

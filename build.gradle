@@ -52,13 +52,15 @@ java {
     targetCompatibility = JavaVersion.VERSION_25
 }
 
+def archivesNameValue = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+
 jar {
-    inputs.property "archivesName", project.base.archivesName
+    inputs.property "archivesName", archivesNameValue
     // Final release artifact in build/libs/
-    archiveFileName = "simplelocationmarking-fabric-${project.minecraft_version}-${project.mod_version}.jar"
+    archiveFileName = "${archivesNameValue}-${project.mod_version}.jar"
 
     from("LICENSE.md") {
-        rename { "${it}_${inputs.properties.archivesName}" }
+        rename { "${it}_${archivesNameValue}" }
     }
 }
 

@@ -15,7 +15,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -175,7 +174,7 @@ public final class EditWaypointScreen extends Screen {
         int paletteAreaWidth = Math.max(70, (previewLeft - 8) - innerLeft);
         float maxRadiusH = availableHeight / HexColorPalette.UNIT_HEIGHT;
         float maxRadiusW = paletteAreaWidth / HexColorPalette.UNIT_WIDTH;
-        float hexRadius = Mth.clamp(Math.min(maxRadiusH, maxRadiusW), 2.8f, 5.6f);
+        float hexRadius = Math.clamp(Math.min(maxRadiusH, maxRadiusW), 2.8f, 5.6f);
         palette.setLayout(0, 0, hexRadius);
         int paletteX = innerLeft + (paletteAreaWidth - palette.getWidth()) / 2;
         int paletteY = contentTop + (availableHeight - palette.getHeight()) / 2;
@@ -317,12 +316,12 @@ public final class EditWaypointScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
         GlassUi.drawScreenBackdrop(graphics, this.width, this.height);
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         int centerX = this.width / 2;
         int innerLeft = subLeft + 8;
 
@@ -374,12 +373,12 @@ public final class EditWaypointScreen extends Screen {
         );
 
         // Hexagon honeycomb palette
-        palette.render(graphics, mouseX, mouseY);
+        palette.render(graphics, graphics.mouseX(), graphics.mouseY());
 
         // Live Color & Marker Preview Box on the right side of the color sub-panel
         renderPreviewBox(graphics);
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     private void renderPreviewBox(@NonNull GuiGraphicsExtractor graphics) {
@@ -418,7 +417,7 @@ public final class EditWaypointScreen extends Screen {
     @Override
     public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubled) {
         if (palette.mouseClicked(event.x(), event.y(), event.button())) {
-            this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.2f));
+            this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.2f, 0.25f));
             return true;
         }
         return super.mouseClicked(event, doubled);

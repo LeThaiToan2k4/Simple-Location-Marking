@@ -55,7 +55,6 @@ public final class WaypointManager {
 
     /** Persisted file layout. */
     private static final class StorageFile {
-        @SuppressWarnings("unused")
         int version = FILE_FORMAT_VERSION;
         @Nullable List<Waypoint> waypoints = new ArrayList<>();
     }

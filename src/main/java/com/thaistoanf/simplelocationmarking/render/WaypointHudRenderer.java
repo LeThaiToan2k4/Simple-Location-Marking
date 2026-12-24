@@ -4,7 +4,6 @@ import com.thaistoanf.simplelocationmarking.gui.GlassUi;
 import com.thaistoanf.simplelocationmarking.waypoint.Waypoint;
 import com.thaistoanf.simplelocationmarking.waypoint.WaypointManager;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -55,7 +54,7 @@ public final class WaypointHudRenderer implements HudElement {
     private int count;
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         ClientLevel level = client.level;
@@ -86,7 +85,7 @@ public final class WaypointHudRenderer implements HudElement {
         double pz = player.getZ();
 
         Font font = client.font;
-        float step = deltaTracker.getRealtimeDeltaTicks() * EXPAND_SPEED_PER_TICK;
+        float step = graphics.deltaTracker().getRealtimeDeltaTicks() * EXPAND_SPEED_PER_TICK;
 
         // ---- 1. Project normalized direction vectors onto the 2D HUD ----
         count = 0;
