@@ -1,22 +1,21 @@
 # Changelog
 
-## [1.0.0] - Fabric 26.4
+## [1.0.0] - Fabric 26.4.1
 
 ### Added
 
-- **Minecraft 26.4 Support:** Added full client-side compatibility for unobfuscated Minecraft Fabric `26.4` producing `simplelocationmarking-fabric-26.4-1.0.0.jar`.
+- **Minecraft 26.4.1 Support:** Added full client-side compatibility for unobfuscated Minecraft Fabric `26.4.1` producing `simplelocationmarking-fabric-26.4.1-1.0.0.jar`.
 
 ### Changed
 
-- **Target Minecraft & Toolchain:** Upgraded from Minecraft Fabric `26.3` to Minecraft Fabric `26.4` (Java `25`, Gradle `9.9.4`, no-remap Fabric Loom `1.20.2`, Fabric Loader `>= 0.20.1`, Fabric API `0.169.4+26.4`).
-- **26.4 Screen & HUD Extraction API Migration:** Updated `LocationListScreen`, `AddWaypointScreen`, and `EditWaypointScreen` to override `Screen#extractBackground(GuiGraphicsExtractor)` and `Screen#extractRenderState(GuiGraphicsExtractor)` using `graphics.mouseX()` and `graphics.mouseY()`, and updated `WaypointHudRenderer` to implement `HudElement#extractRenderState(GuiGraphicsExtractor)` using `graphics.deltaTracker()`.
-- **26.4 Sound & Math Helper Migration:** Migrated UI click sound calls to the `26.4` `SimpleSoundInstance.forUI(Holder)` and `SimpleSoundInstance.forUI(Holder, float, float)` overloads, and replaced removed `Mth.clamp` calls with `java.lang.Math.clamp`.
-- **Build & Mixin Hygiene:** Hoisted JAR archive name values in `build.gradle` for zero Gradle 9 warnings, verified `GameRendererMixin` descriptor compatibility against `26.4` `GameRenderer#renderLevel()V` and `ProjectionMatrixBuffer#getBuffer(Matrix4f)`, and updated CI workflows and bilingual documentation for `26.4`.
+- **Target Minecraft & Toolchain:** Upgraded from Minecraft Fabric `26.4` to Minecraft Fabric `26.4.1` (Java `25`, Gradle `9.9.4`, no-remap Fabric Loom `1.20.2`, Fabric Loader `>= 0.20.1`, Fabric API `0.170.1+26.4.1`).
+- **26.4.1 Runtime, Screen & HUD Verification:** Verified `Screen#extractBackground(GuiGraphicsExtractor)`, `Screen#extractRenderState(GuiGraphicsExtractor)`, `HudElement#extractRenderState(GuiGraphicsExtractor)`, `SimpleSoundInstance.forUI(...)`, and `GameRendererMixin` (`GameRenderer#renderLevel()V` and `ProjectionMatrixBuffer#getBuffer(Matrix4f)`) against Minecraft `26.4.1` with strict Mixin bytecode verification (`-Dmixin.debug.verify=true`).
+- **CI & Documentation Sync:** Updated GitHub Actions build/release artifact names and bilingual (`en_us` / `vi_vn`) installation documentation for Minecraft `26.4.1`.
 
 ### Fixed
 
-- **Portable Gradle Configuration:** Removed machine-specific `org.gradle.java.home` path from tracked `gradle.properties` so builds remain portable across local environments and CI runners.
+- **Cross-Mod Mixin & Environment Safety:** Confirmed non-destructive `@ModifyArg` projection matrix capture, strict client-only environment isolation (`"environment": "client"`), and portable `gradle.properties` configuration with zero local JDK paths.
 
 ### Removed
 
-- **Unused Warning Suppressions & Obsolete Imports:** Removed unnecessary `@SuppressWarnings("unused")` annotations and obsolete `DeltaTracker` / `Mth` imports where superseded by `GuiGraphicsExtractor#deltaTracker()` and `Math.clamp`.
+- **Legacy 26.4 Pinning:** Removed `26.4`-pinned Fabric API dependency and artifact version references in favor of `26.4.1`.
